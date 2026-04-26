@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="logout-container">
+    <button class="logout-button" (click)="logout()">Se déconnecter</button>
+  </div>
+  <div class="all-to-dos">
+    <div class="info" *ngFor="let todo of listTodo; let i = index">
+      <input
+        type="checkbox"
+        name=""
+        [id]="todo.uid"
+        [value]="todo.check"
+        [(ngModel)]="todo.check"
+        (change)="changeCheck(i)"
+      />
+      <span *ngIf="editingIndex !== i">{{ todo.message }}</span>
+      <input *ngIf="editingIndex === i" type="text" [(ngModel)]="editMessage" />
+      <button *ngIf="editingIndex !== i" (click)="startEdit(i)">Modifier</button>
+      <button *ngIf="editingIndex === i" (click)="saveEdit(i)">Sauvegarder</button>
+      <button *ngIf="editingIndex === i" (click)="cancelEdit()">Annuler</button>
+      <button class="delete-button" (click)="deleteTodo(todo)">Supprimer</button>
+    </div>
+  </div>
+
+  <!-- champs -->
+  <div class="container-champs">
+    <input type="text" name="todo" id="message" [(ngModel)]="message" />
+    <button class="add-button" (click)="addTodo()">Ajouter</button>
+  </div>
+</div>
+

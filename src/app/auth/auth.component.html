@@ -1,0 +1,21 @@
+<div class="container">
+  <h1>authentification</h1>
+  <div class="container-forme">
+    <form (submit)="connect()">
+      <div class="champ">
+        <label for="mail">Email</label>
+        <input type="text" [(ngModel)]="mail" name="mail" />
+      </div>
+      <div class="champ">
+        <label for="password">password</label>
+        <input type="password" [(ngModel)]="password" name="password" />
+      </div>
+
+      <button type="submit">authentification</button>
+    </form>
+    
+    <div class="error">{{ errorMessage }}</div>
+  </div>
+</div>
+
+<a [routerLink]="['/creaete-account']">create acount</a>
